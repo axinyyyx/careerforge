@@ -1,0 +1,149 @@
+/* CareerForge AI Design Tokens
+   Bento Grid Theme — Light Mode & Dark Mode */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Bento Surfaces */
+  --surface: #f1f4f9;
+  --surface-raised: #ffffff;
+  --surface-card-grad: #ffffff;
+  --surface-btn-grad: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  --surface-inset: #eef2f7;
+  --surface-input-focus: #ffffff;
+  --surface-disabled: #e5eaf1;
+  --surface-topbar: #ffffff;
+  --surface-sidebar: #f8fafc;
+  --surface-bevel-top: rgba(15, 23, 42, 0.08);
+  --bento-accent-bg: linear-gradient(145deg, #eef5fb 0%, #ffffff 100%);
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-muted: #5b687c;
+  --text-on-accent: #ffffff;
+
+  /* Accent & Borders */
+  --accent: #2c6487;
+  --accent-hover: #245370;
+  --accent-active: #1d445c;
+  --accent-soft: rgba(44, 100, 135, 0.12);
+  --border-soft: rgba(15, 23, 42, 0.085);
+  --groove-dark: rgba(15, 23, 42, 0.09);
+  --groove-light: rgba(255, 255, 255, 0.8);
+
+  /* Semantic Status Colors */
+  --status-success: #1f7a4d;
+  --status-success-bg: #e6f4ec;
+  --status-success-text: #155233;
+  --status-success-border: #b6dfc8;
+
+  --status-warning: #9a5b13;
+  --status-warning-bg: #fbf0de;
+  --status-warning-text: #6f400b;
+  --status-warning-border: #ead0a4;
+
+  --status-error: #b42318;
+  --status-error-bg: #fbe9e8;
+  --status-error-text: #7d1710;
+  --status-error-border: #efc1be;
+
+  --status-info: #2c6487;
+  --status-info-bg: #e7f1f8;
+  --status-info-text: #1d4259;
+  --status-info-border: #bed6e6;
+
+  /* Radii */
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  /* Bento Elevation */
+  --shadow-raised: 0 2px 10px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-raised-sm: 0 1px 4px rgba(15, 23, 42, 0.05);
+  --shadow-raised-hover: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-inset: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-inset-sm: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(44, 100, 135, 0.28);
+
+  /* Spacing & Sizing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Fonts */
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Dark Bento Surfaces (clean hairline borders, minimal smooth elevation) */
+  --surface: #0f1318;
+  --surface-raised: #171d26;
+  --surface-card-grad: #171d26;
+  --surface-btn-grad: linear-gradient(180deg, #1d2430 0%, #171d26 100%);
+  --surface-inset: #11161e;
+  --surface-input-focus: #151b24;
+  --surface-disabled: #12161d;
+  --surface-topbar: #141922;
+  --surface-sidebar: #131820;
+  --surface-bevel-top: rgba(255, 255, 255, 0.08);
+  --bento-accent-bg: linear-gradient(145deg, #192534 0%, #171d26 100%);
+
+  /* Typography */
+  --text-primary: #e6edf5;
+  --text-muted: #94a3b8;
+  --text-on-accent: #f8fafc;
+
+  /* Accent & Borders */
+  --accent: #559ec9;
+  --accent-hover: #67b0db;
+  --accent-active: #4283ab;
+  --accent-soft: rgba(85, 158, 201, 0.16);
+  --border-soft: rgba(255, 255, 255, 0.075);
+  --groove-dark: rgba(255, 255, 255, 0.07);
+  --groove-light: rgba(0, 0, 0, 0.25);
+
+  /* Semantic Status Colors */
+  --status-success: #34a86c;
+  --status-success-bg: #142b21;
+  --status-success-text: #8ce2b4;
+  --status-success-border: rgba(52, 168, 108, 0.25);
+
+  --status-warning: #e09f42;
+  --status-warning-bg: #2c2112;
+  --status-warning-text: #f6cb86;
+  --status-warning-border: rgba(224, 159, 66, 0.25);
+
+  --status-error: #e05a50;
+  --status-error-bg: #311719;
+  --status-error-text: #f5a9a3;
+  --status-error-border: rgba(224, 90, 80, 0.25);
+
+  --status-info: #559ec9;
+  --status-info-bg: #152736;
+  --status-info-text: #9bd2f2;
+  --status-info-border: rgba(85, 158, 201, 0.25);
+
+  /* Clean Subtle Dark Bento Shadows */
+  --shadow-raised: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-raised-sm: 0 2px 6px rgba(0, 0, 0, 0.22);
+  --shadow-raised-hover: 0 8px 22px rgba(0, 0, 0, 0.36);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.32);
+  --shadow-inset-sm: inset 0 1px 2px rgba(0, 0, 0, 0.26);
+
+  --focus-ring: 0 0 0 3px rgba(85, 158, 201, 0.32);
+}

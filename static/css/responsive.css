@@ -1,0 +1,235 @@
+/* Responsive Breakpoints: Tablet, Phone & Small Screens (Zero horizontal overflow, zero auth scroll) */
+
+@media (max-width: 992px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .desktop-sidebar-btn {
+    display: none;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 85vw;
+    z-index: 900;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    overflow-y: auto;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 850;
+  }
+
+  .sidebar-overlay.is-open {
+    display: block;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .bento-span-8,
+  .bento-span-7,
+  .bento-span-6,
+  .bento-span-5,
+  .bento-span-12 {
+    grid-column: span 6;
+  }
+
+  .bento-span-4,
+  .bento-span-3 {
+    grid-column: span 3;
+  }
+
+  .bento-row-2 {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-content,
+  .public-main {
+    padding: var(--space-4);
+  }
+
+  .topbar,
+  .public-header,
+  .public-footer {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .public-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand theme"
+      "nav nav";
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .public-brand {
+    grid-area: brand;
+    padding: 0.45rem 0.7rem;
+    min-width: 0;
+  }
+
+  .public-brand .brand-text span {
+    display: none;
+  }
+
+  .public-header__actions {
+    display: contents;
+  }
+
+  .public-theme-btn {
+    grid-area: theme;
+    justify-self: end;
+  }
+
+  .public-nav {
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .public-nav--single {
+    grid-template-columns: 1fr;
+  }
+
+  .public-nav .btn {
+    width: 100%;
+    padding: 0.45rem 0.35rem;
+    font-size: 0.82rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .public-footer__inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-2);
+  }
+
+  .card {
+    padding: var(--space-4);
+    border-radius: 18px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .bento-grid,
+  .bento-actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-span-12,
+  .bento-span-8,
+  .bento-span-7,
+  .bento-span-6,
+  .bento-span-5,
+  .bento-span-4,
+  .bento-span-3 {
+    grid-column: span 1;
+  }
+
+  .page-title {
+    font-size: 1.35rem;
+  }
+
+  /* Keep Signup 2-column paired inputs side-by-side on phones so the entire card fits in 100dvh without scroll */
+  .auth-viewport {
+    padding: 0.5rem;
+  }
+
+  .auth-card {
+    padding: 0.95rem 1rem;
+    border-radius: 18px;
+  }
+
+  .auth-card__top {
+    margin-bottom: 0.5rem;
+  }
+
+  .auth-card__sub {
+    margin-bottom: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .auth-card .form-field {
+    margin-bottom: 0.45rem;
+  }
+
+  .auth-card input[type="text"],
+  .auth-card input[type="email"],
+  .auth-card input[type="password"] {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.86rem;
+  }
+
+  .auth-grid-2 {
+    gap: 0.45rem;
+  }
+
+  .auth-actions .btn {
+    min-height: 36px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .auth-footer-links {
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  .topbar-hide-sm {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .theme-label {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .auth-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

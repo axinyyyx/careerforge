@@ -1,0 +1,112 @@
+/* Neumorphism & Soft UI Base Surfaces */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  line-height: 1.55;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+h1, h2, h3, h4, h5 {
+  margin-top: 0;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin-top: 0;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Bento Tile Card */
+.card {
+  background: var(--surface-card-grad);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+  padding: var(--space-5);
+  min-width: 0;
+  overflow-wrap: break-word;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base), background var(--transition-base);
+}
+
+.card--accent {
+  background: var(--bento-accent-bg);
+}
+
+.card--interactive:hover {
+  box-shadow: var(--shadow-raised-hover);
+  border-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.card--selected,
+.card.is-selected {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-raised), 0 0 0 2px var(--accent-soft);
+}
+
+/* Soft UI Concave / Inset Well */
+.well-inset {
+  background-color: var(--surface-inset);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-inset);
+  padding: var(--space-4);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Soft Groove Divider */
+.divider-groove {
+  border: 0;
+  height: 2px;
+  background: linear-gradient(to bottom, var(--groove-dark), var(--groove-light));
+  margin: var(--space-5) 0;
+}
+
+/* Keyboard Focus Accessibility */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
