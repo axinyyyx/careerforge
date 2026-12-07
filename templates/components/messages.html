@@ -1,0 +1,15 @@
+{% if messages %}
+  <div id="flash-messages" role="status" aria-live="polite">
+    {% for message in messages %}
+      {% with tag=message.tags|default:"info" %}
+      <div class="alert alert--{% if 'error' in tag %}error{% elif 'warning' in tag %}warning{% elif 'success' in tag %}success{% else %}info{% endif %}">
+        <span class="alert__badge">
+          {% if 'error' in tag %}Error{% elif 'warning' in tag %}Warning{% elif 'success' in tag %}Success{% else %}Info{% endif %}
+        </span>
+        <div class="alert__body">{{ message }}</div>
+        <button type="button" class="alert__close" data-alert-close aria-label="Dismiss message">&times;</button>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+{% endif %}

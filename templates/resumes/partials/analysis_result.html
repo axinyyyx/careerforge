@@ -1,0 +1,184 @@
+<section class="card" style="margin-bottom: var(--space-6);">
+  <div class="flex-between" style="margin-bottom: var(--space-4);">
+    <div>
+      <h2 style="margin-bottom: 0.2rem;">Analysis Result</h2>
+      <div class="muted" style="font-size: 0.86rem;">
+        Provider: <strong>{{ analysis.provider|default:"—" }}</strong>
+        {% if analysis.model %} • Model: <code class="mono">{{ analysis.model }}</code>{% endif %}
+        • {{ analysis.created_at|date:"M d, Y H:i" }}
+      </div>
+    </div>
+    {% if analysis.status == 'completed' %}
+      <span class="badge badge--success">Completed</span>
+    {% elif analysis.status == 'failed' %}
+      <span class="badge badge--error">Failed</span>
+    {% else %}
+      <span class="badge badge--info">{{ analysis.get_status_display }}</span>
+    {% endif %}
+  </div>
+
+  {% if analysis.status == 'failed' %}
+    <div class="alert alert--error" role="alert">
+      <span class="alert__badge">{{ analysis.error_category|default:"Error" }}</span>
+      <div class="alert__body">{{ analysis.error_message }}</div>
+    </div>
+    <form method="post" action="{% url 'analysis_retry' analysis.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--primary">Retry Analysis</button>
+    </form>
+  {% else %}
+    <div class="well-inset" style="margin-bottom: var(--space-5);">
+      <div class="flex-between" style="margin-bottom: 0.5rem;">
+        <span style="font-size: 1.05rem; font-weight: 700;">Estimated Resume Score</span>
+        <strong style="font-size: 1.5rem; color: var(--accent);">{{ analysis.overall_score }}/100</strong>
+      </div>
+      <div class="progress-track is-completed" role="progressbar" aria-valuenow="{{ analysis.overall_score }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: var(--space-3);">
+        <div class="progress-fill" style="width: {{ analysis.overall_score }}%;"></div>
+      </div>
+      {% if findings.score_explanation %}
+        <p style="margin-bottom: 0.45rem;">{{ findings.score_explanation }}</p>
+      {% endif %}
+      <p class="muted" style="margin: 0; font-size: 0.84rem;">
+        This score is a weighted estimate across 7 rubric areas, not a universal ATS guarantee—employer screening systems vary.
+      </p>
+    </div>
+
+    {% if breakdown %}
+      <h3>Category Breakdown</h3>
+      <div class="grid grid-2" style="gap: var(--space-3); margin-bottom: var(--space-5);">
+        {% for cat in breakdown %}
+          <div class="well-inset">
+            <div class="flex-between" style="font-size: 0.9rem; margin-bottom: 0.35rem;">
+              <span><strong>{{ cat.label }}</strong> <span class="muted">({{ cat.weight }})</span></span>
+              <strong>{{ cat.score }}/100</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: {{ cat.score }}%;"></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if findings.strengths %}
+      <h3>Observed Strengths</h3>
+      <ul style="margin-bottom: var(--space-5);">
+        {% for s in findings.strengths %}<li>{{ s }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if findings.issues %}
+      <h3>Issues &amp; Actionable Recommendations</h3>
+      <div class="stack" style="margin-bottom: var(--space-5);">
+        {% for issue in findings.issues %}
+          <article class="well-inset">
+            <div class="flex-between" style="margin-bottom: 0.35rem;">
+              <strong>{{ issue.section }}</strong>
+              <span class="badge {% if issue.severity == 'high' %}badge--error{% elif issue.severity == 'medium' %}badge--warning{% else %}badge--info{% endif %}">
+                Severity: {{ issue.severity|title }}
+              </span>
+            </div>
+            <p style="margin-bottom: 0.35rem;"><strong>Problem:</strong> {{ issue.problem }}</p>
+            {% if issue.evidence %}
+              <p class="muted" style="margin-bottom: 0.35rem; font-size: 0.9rem;"><strong>Evidence:</strong> {{ issue.evidence }}</p>
+            {% endif %}
+            {% if issue.recommendation %}
+              <p style="margin: 0;"><strong>Recommendation:</strong> {{ issue.recommendation }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="grid grid-2">
+      {% if findings.keyword_observations %}
+        <div class="well-inset">
+          <h3 style="font-size: 1rem;">Keyword Observations</h3>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for kw in findings.keyword_observations %}<li>{{ kw }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+      {% if findings.missing_information_questions %}
+        <div class="well-inset">
+          <h3 style="font-size: 1rem;">Questions to Strengthen Your Facts</h3>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for q in findings.missing_information_questions %}<li>{{ q }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+
+    <hr class="divider-groove">
+
+    <section class="well-inset" style="margin-bottom: var(--space-4);">
+      <h3 style="margin-bottom: 0.25rem;">Generate Improved Resume &amp; Download PDF</h3>
+      <p class="muted" style="font-size: 0.88rem; margin-bottom: var(--space-4);">
+        Want an improved version of your resume based on this review? Optionally answer any question below to include real numbers or facts—or leave them blank to improve directly from your existing resume.
+      </p>
+
+      <form method="post" action="{% url 'analysis_improve_resume' analysis.pk %}" data-prevent-double-submit>
+        {% csrf_token %}
+        {% if findings.missing_information_questions %}
+          <div class="stack" style="margin-bottom: var(--space-4);">
+            {% for q in findings.missing_information_questions %}
+              <div class="form-field" style="margin-bottom: 0;">
+                <label class="form-label" for="id_q_ans_{{ forloop.counter }}">{{ forloop.counter }}. {{ q }} <span class="muted">(optional)</span></label>
+                <input type="text" id="id_q_ans_{{ forloop.counter }}" name="question_answer_{{ forloop.counter }}" class="form-control" placeholder="Optional: type real facts/metrics or leave blank">
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="form-field">
+          <label class="form-label" for="id_additional_notes">Extra facts or notes to include (optional)</label>
+          <textarea id="id_additional_notes" name="additional_notes" rows="2" class="form-control" placeholder="Optional: any extra real achievements, links, or tools to include"></textarea>
+        </div>
+
+        <div class="grid grid-3" style="gap: var(--space-3); margin-bottom: var(--space-4);">
+          <div class="form-field" style="margin-bottom: 0;">
+            <label class="form-label" for="id_improve_tpl">Template</label>
+            <select id="id_improve_tpl" name="selected_template" class="form-control">
+              {% for tpl_id, tpl_name in template_choices %}
+                <option value="{{ tpl_id }}" {% if resume.selected_template == tpl_id %}selected{% endif %}>{{ tpl_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-field" style="margin-bottom: 0;">
+            <label class="form-label" for="id_improve_provider">AI Provider</label>
+            <select id="id_improve_provider" name="provider" class="form-control" data-provider-select="true">
+              <option value="gemini" {% if analysis.provider == 'gemini' %}selected{% endif %}>Google Gemini</option>
+              <option value="groq" {% if analysis.provider == 'groq' %}selected{% endif %}>Groq</option>
+            </select>
+          </div>
+          <div class="form-field" style="margin-bottom: 0;">
+            <label class="form-label" for="id_improve_model">Model</label>
+            <select id="id_improve_model" name="model" class="form-control" data-model-select="true" data-models-map="{{ provider_models_json }}">
+              {% for val, label in model_choices %}
+                <option value="{{ val }}" {% if analysis.model == val %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="flex-row">
+          <button type="submit" name="action_mode" value="download_pdf" class="btn btn--primary">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span>Improve &amp; Download PDF</span>
+          </button>
+          <button type="submit" name="action_mode" value="preview" class="btn">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span>Improve &amp; Preview</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div class="flex-row" style="margin-top: var(--space-4);">
+      <a href="{% url 'analysis_detail' analysis.pk %}" class="btn btn--sm">Open Saved Report</a>
+      <a href="{% url 'resume_download_pdf' resume.pk %}" class="btn btn--sm">Download Current PDF</a>
+      <a href="{% url 'resume_download_docx' resume.pk %}" class="btn btn--sm">Download Current DOCX</a>
+      <a href="{% url 'resume_edit' resume.pk %}" class="btn btn--sm">Edit Manually</a>
+    </div>
+  {% endif %}
+</section>

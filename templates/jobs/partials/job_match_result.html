@@ -1,0 +1,110 @@
+<section class="card" style="margin-bottom: var(--space-6);">
+  <div class="flex-between" style="margin-bottom: var(--space-4);">
+    <div>
+      <h2 style="margin-bottom: 0.2rem;">{{ match.job_title }}{% if match.company %} — {{ match.company }}{% endif %}</h2>
+      <div class="muted" style="font-size: 0.86rem;">
+        Source: {% if match.resume %}{{ match.resume.title }}{% else %}Saved Career Profile{% endif %}
+        • Provider: {{ match.provider|default:"—" }}
+        • {{ match.created_at|date:"M d, Y H:i" }}
+      </div>
+    </div>
+    {% if match.status == 'completed' %}
+      <span class="badge badge--success">Completed</span>
+    {% elif match.status == 'failed' %}
+      <span class="badge badge--error">Failed</span>
+    {% else %}
+      <span class="badge">{{ match.get_status_display }}</span>
+    {% endif %}
+  </div>
+
+  {% if match.status == 'failed' %}
+    <div class="alert alert--error" role="alert">
+      <span class="alert__badge">{{ match.error_category|default:"Error" }}</span>
+      <div class="alert__body">{{ match.error_message }}</div>
+    </div>
+  {% else %}
+    <div class="well-inset" style="margin-bottom: var(--space-5);">
+      <div class="flex-between" style="margin-bottom: 0.45rem;">
+        <span style="font-weight: 700;">Estimated Alignment Score</span>
+        <strong style="font-size: 1.5rem; color: var(--accent);">{{ match.score }}/100</strong>
+      </div>
+      <div class="progress-track is-completed" role="progressbar" aria-valuenow="{{ match.score }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: var(--space-3);">
+        <div class="progress-fill" style="width: {{ match.score }}%;"></div>
+      </div>
+      {% if match.gaps.score_explanation %}
+        <p style="margin-bottom: 0.35rem;">{{ match.gaps.score_explanation }}</p>
+      {% endif %}
+      <p class="muted" style="margin: 0; font-size: 0.84rem;">
+        This score estimates factual keyword and experience overlap—it is not a hiring or ATS guarantee.
+      </p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom: var(--space-5);">
+      <div class="well-inset">
+        <h3 style="font-size: 1rem;">Matched Skills</h3>
+        {% if match.matched_skills %}
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for s in match.matched_skills %}<li>{{ s }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted" style="margin: 0;">None explicitly identified.</p>
+        {% endif %}
+      </div>
+
+      <div class="well-inset">
+        <h3 style="font-size: 1rem;">Partially Matched</h3>
+        {% if match.gaps.partially_matched_skills %}
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for s in match.gaps.partially_matched_skills %}<li>{{ s }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted" style="margin: 0;">None listed.</p>
+        {% endif %}
+      </div>
+
+      <div class="well-inset">
+        <h3 style="font-size: 1rem;">Missing / Gaps</h3>
+        {% if match.gaps.missing_skills %}
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for s in match.gaps.missing_skills %}<li>{{ s }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted" style="margin: 0;">No major skill gaps flagged.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      {% if match.gaps.relevant_evidence %}
+        <div class="well-inset">
+          <h3 style="font-size: 1rem;">Relevant Evidence Found</h3>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for e in match.gaps.relevant_evidence %}<li>{{ e }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% if match.suggestions.recommendations %}
+        <div class="well-inset">
+          <h3 style="font-size: 1rem;">Actionable Next Steps</h3>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            {% for r in match.suggestions.recommendations %}<li>{{ r }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if match.suggestions.questions_for_user %}
+      <div class="well-inset" style="margin-top: var(--space-4);">
+        <h3 style="font-size: 1rem;">Questions to Clarify Unlisted Experience</h3>
+        <ul style="margin: 0; padding-left: 1.2rem;">
+          {% for q in match.suggestions.questions_for_user %}<li>{{ q }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="flex-row" style="margin-top: var(--space-4);">
+      <a href="{% url 'job_match_detail' match.pk %}" class="btn btn--sm">Open Saved Match Report</a>
+    </div>
+  {% endif %}
+</section>

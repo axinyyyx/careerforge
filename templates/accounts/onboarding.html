@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Choose Your Starting Path — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">How would you like to start?</h1>
+    <p class="page-subtitle">You can switch paths or update optional sections at any time.</p>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-bottom: var(--space-6);">
+  <article class="card card--interactive">
+    <span class="badge badge--info" style="margin-bottom: var(--space-3);">Path A</span>
+    <h2>I have a resume</h2>
+    <p class="muted" style="margin-bottom: var(--space-5);">
+      Upload an existing PDF or DOCX resume to extract its text, run an evidence-based AI review, and refine bullet points safely.
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="choice" value="existing_resume">
+      <button type="submit" class="btn btn--primary">Start with Existing Resume</button>
+    </form>
+  </article>
+
+  <article class="card card--interactive">
+    <span class="badge badge--success" style="margin-bottom: var(--space-3);">Path B</span>
+    <h2>Build from scratch</h2>
+    <p class="muted" style="margin-bottom: var(--space-5);">
+      Enter your personal details, education, skills, projects, and internships step by step, then generate a clean resume from saved facts.
+    </p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="choice" value="build_from_scratch">
+      <button type="submit" class="btn btn--primary">Build Profile from Scratch</button>
+    </form>
+  </article>
+</div>
+
+<section class="card card--accent" style="margin-bottom: var(--space-5);">
+  <div class="flex-between" style="flex-wrap: wrap; gap: var(--space-3);">
+    <div style="max-width: 620px;">
+      <span class="badge badge--info" style="margin-bottom: var(--space-2);">Fastest for BCETHub Users</span>
+      <h2 style="margin-bottom: 0.25rem;">Import directly from BCETHub</h2>
+      <p class="muted" style="margin: 0; font-size: 0.92rem;">
+        Already have a BCETHub portfolio? Enter your BCETHub username or profile URL to auto-fill your name, skills, education, and projects in one click.
+      </p>
+    </div>
+    <form method="post" action="{% url 'bcethub_import' %}" class="flex-row" style="flex-wrap: wrap; gap: var(--space-2); align-items: center;" data-prevent-double-submit data-import-loading-form data-progress-target="#onboarding-bcethub-progress">
+      {% csrf_token %}
+      <input type="text" name="identifier" placeholder="rishabhsahill or profile URL" aria-label="BCETHub username or profile URL" style="min-width: 240px;" required>
+      <button type="submit" class="btn btn--primary" data-loading-text="Importing...">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span data-btn-label>Import BCETHub</span>
+      </button>
+    </form>
+  </div>
+  <div id="onboarding-bcethub-progress" class="import-progress-panel" role="status" aria-live="polite" hidden>
+    <div class="import-progress-head">
+      <span class="import-ring" aria-hidden="true"></span>
+      <div>
+        <strong>Importing your BCETHub Portfolio...</strong>
+        <div class="muted" style="font-size: 0.84rem;">Fetching identity, education, skills, and projects.</div>
+      </div>
+    </div>
+    <div class="import-progress-bar" aria-hidden="true">
+      <div class="import-progress-bar__fill"></div>
+    </div>
+    <div class="import-steps">
+      <span class="import-step is-active" data-import-step>1. Connecting to BCETHub</span>
+      <span class="import-step" data-import-step>2. Parsing skills &amp; projects</span>
+      <span class="import-step" data-import-step>3. Building CareerForge profile</span>
+    </div>
+  </div>
+</section>
+
+<section class="well-inset flex-between">
+  <div>
+    <strong>Not ready yet?</strong>
+    <span class="muted" style="font-size: 0.9rem;">Explore the workspace first and fill in sections later.</span>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="choice" value="skipped">
+    <button type="submit" class="btn btn--sm">Skip for now</button>
+  </form>
+</section>
+{% endblock %}

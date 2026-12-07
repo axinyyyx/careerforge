@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Job Matcher — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Job Description Matcher</h1>
+    <p class="page-subtitle">Compare your saved resume or Career Profile against a pasted job description.</p>
+  </div>
+  <a href="{% url 'job_match_history' %}" class="btn">Match History</a>
+</div>
+
+<div class="grid grid-2" style="margin-bottom: var(--space-6);">
+  <section class="card" id="job-match-form-container">
+    {% include "jobs/partials/job_match_form.html" %}
+  </section>
+
+  <section class="card">
+    <h2>How Truth-First Matching Works</h2>
+    <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem;" class="muted">
+      <li>Only skills and experiences found in your selected resume or Career Profile count as matched.</li>
+      <li>Missing requirements are flagged honestly as gaps so you can address them or verify if you omitted real experience.</li>
+      <li>Every run is saved to your Match History for future reference.</li>
+    </ul>
+  </section>
+</div>
+
+<div id="job-match-result-container"></div>
+{% endblock %}

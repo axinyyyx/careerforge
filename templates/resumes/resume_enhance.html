@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Enhance {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Controlled Enhancement: {{ resume.title }}</h1>
+    <p class="page-subtitle">Review AI rewrite suggestions before/after. Nothing changes until you accept.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_detail' resume.pk %}" class="btn">Back to Resume</a>
+    <a href="{% url 'resume_preview' resume.pk %}" class="btn">Preview</a>
+  </div>
+</div>
+
+<section class="card" style="margin-bottom: var(--space-6);">
+  <h2>Generate New Rewrite Suggestions</h2>
+  <p class="muted" style="font-size: 0.9rem;">
+    Suggestions only rephrase facts already in your resume and will ask for real metrics instead of inventing numbers.
+  </p>
+  <form method="post" data-prevent-double-submit class="flex-row">
+    {% csrf_token %}
+    <div>
+      <label class="form-label" for="id_provider">Provider</label>
+      <select name="provider" id="id_provider" class="form-control" data-provider-select="true">
+        <option value="gemini" {% if default_provider == 'gemini' %}selected{% endif %}>Google Gemini</option>
+        <option value="groq" {% if default_provider == 'groq' %}selected{% endif %}>Groq</option>
+      </select>
+    </div>
+    <div>
+      <label class="form-label" for="id_model">Model</label>
+      <select name="model" id="id_model" class="form-control" data-model-select="true" data-models-map="{{ provider_models_json }}">
+        {% for val, label in model_choices %}
+          <option value="{{ val }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="align-self: end;">
+      <button type="submit" class="btn btn--primary">
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span>Generate Before/After Suggestions</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+<div class="stack">
+  {% for s in suggestions %}
+    {% include "resumes/partials/suggestion_card.html" %}
+  {% empty %}
+    <section class="card">
+      <p class="muted" style="margin: 0;">No suggestions generated yet. Click "Generate Before/After Suggestions" above.</p>
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

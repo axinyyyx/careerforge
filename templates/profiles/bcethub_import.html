@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Import from BCETHub — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Import from BCETHub Portfolio</h1>
+    <p class="page-subtitle">Pull your verified name, headline, bio, skills, education, projects, and links directly from BCETHub into your CareerForge profile.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'profile_detail' %}" class="btn">Back to My Profile</a>
+  </div>
+</div>
+
+<div class="bento-grid">
+  <section class="card card--accent bento-tile bento-span-7">
+    <h2 style="margin-bottom: var(--space-2);">Connect BCETHub Portfolio</h2>
+    <p class="muted" style="font-size: 0.92rem; margin-bottom: var(--space-4);">
+      Enter either your BCETHub username or your full BCETHub profile URL. Existing entries in your CareerForge profile are preserved without duplicates.
+    </p>
+    <form method="post" novalidate data-prevent-double-submit data-import-loading-form data-progress-target="#bcethub-import-progress">
+      {% csrf_token %}
+      {% for field in form %}
+        {% include "components/form_field.html" with field=field %}
+      {% endfor %}
+      <div class="flex-row" style="margin-top: var(--space-3);">
+        <button type="submit" class="btn btn--primary" data-loading-text="Importing from BCETHub...">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span data-btn-label>Import BCETHub Portfolio</span>
+        </button>
+        <a href="{% url 'profile_detail' %}" class="btn">Cancel</a>
+      </div>
+
+      <div id="bcethub-import-progress" class="import-progress-panel" role="status" aria-live="polite" hidden>
+        <div class="import-progress-head">
+          <span class="import-ring" aria-hidden="true"></span>
+          <div>
+            <strong>Syncing your BCETHub Portfolio...</strong>
+            <div class="muted" style="font-size: 0.84rem;">Please wait while we fetch and map your verified details.</div>
+          </div>
+        </div>
+        <div class="import-progress-bar" aria-hidden="true">
+          <div class="import-progress-bar__fill"></div>
+        </div>
+        <div class="import-steps">
+          <span class="import-step is-active" data-import-step>1. Connecting to BCETHub</span>
+          <span class="import-step" data-import-step>2. Reading bio, skills &amp; projects</span>
+          <span class="import-step" data-import-step>3. Saving to CareerForge profile</span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <aside class="card bento-tile bento-span-5">
+    <h2 style="font-size: 1.15rem; margin-bottom: var(--space-3);">What Gets Imported</h2>
+    <ul class="stack" style="list-style: none; padding: 0; margin: 0; gap: 0.55rem; font-size: 0.9rem;">
+      <li class="well-inset" style="padding: 0.65rem 0.85rem;">
+        <strong>Identity &amp; Links</strong>
+        <div class="muted">Full name, headline, bio summary, GitHub, LinkedIn, website, and portfolio link.</div>
+      </li>
+      <li class="well-inset" style="padding: 0.65rem 0.85rem;">
+        <strong>Skills &amp; Tech Stack</strong>
+        <div class="muted">Deduplicated technical skills ready for ATS matching and resume generation.</div>
+      </li>
+      <li class="well-inset" style="padding: 0.65rem 0.85rem;">
+        <strong>Education &amp; Projects</strong>
+        <div class="muted">Academic history, dates, project descriptions, tech tags, and live/repo URLs.</div>
+      </li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}

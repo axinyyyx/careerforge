@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{{ resume.title }}</h1>
+    <div class="flex-row" style="margin-top: 0.35rem;">
+      <span class="badge">{{ resume.get_source_type_display }}</span>
+      <span class="badge badge--info">{{ resume.get_selected_template_display }}</span>
+      <span class="badge">{{ resume.get_status_display }}</span>
+    </div>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_edit' resume.pk %}" class="btn btn--primary">Edit Content</a>
+    <a href="{% url 'resume_analyze' resume.pk %}" class="btn">Run AI Analysis</a>
+    <a href="{% url 'resume_enhance' resume.pk %}" class="btn">Enhance (Before/After)</a>
+    <a href="{% url 'resume_templates' resume.pk %}" class="btn">Template Gallery</a>
+    <a href="{% url 'resume_preview' resume.pk %}" class="btn">Preview</a>
+    <a href="{% url 'resume_download_pdf' resume.pk %}" class="btn">PDF</a>
+    <a href="{% url 'resume_download_docx' resume.pk %}" class="btn">DOCX</a>
+    {% block resume_detail_extra_actions %}{% endblock %}
+    <a href="{% url 'resume_delete' resume.pk %}" class="btn">Delete</a>
+  </div>
+</div>
+
+<div class="bento-grid">
+  <section class="card card--accent bento-tile bento-span-7">
+    <h2>Structured Content Summary</h2>
+    <div class="well-inset" style="margin-bottom: var(--space-4);">
+      <strong>{{ content.basics.full_name|default:"Name not set" }}</strong>
+      {% if content.basics.headline %}<div class="muted">{{ content.basics.headline }}</div>{% endif %}
+      <div class="muted" style="font-size: 0.85rem; margin-top: 0.25rem;">
+        {{ content.basics.email }}{% if content.basics.phone %} • {{ content.basics.phone }}{% endif %}{% if content.basics.location %} • {{ content.basics.location }}{% endif %}
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="gap: var(--space-3);">
+      <div class="well-inset"><div class="bento-stat">{{ content.education|length }}</div><span class="muted">Education</span></div>
+      <div class="well-inset"><div class="bento-stat">{{ content.experience|length }}</div><span class="muted">Experience</span></div>
+      <div class="well-inset"><div class="bento-stat">{{ content.projects|length }}</div><span class="muted">Projects</span></div>
+      <div class="well-inset"><div class="bento-stat">{{ content.skills|length }}</div><span class="muted">Skills</span></div>
+    </div>
+  </section>
+
+  <section class="card bento-tile bento-span-5">
+    <h2>Version History</h2>
+    {% if versions %}
+      <div class="stack">
+        {% for ver in versions %}
+          <div class="well-inset flex-between">
+            <div>
+              <strong>v{{ ver.version_number }}</strong> — {{ ver.change_summary|default:"Snapshot" }}
+              <div class="muted" style="font-size: 0.8rem;">{{ ver.created_at|date:"M d, Y H:i" }}</div>
+            </div>
+            <form method="post" action="{% url 'resume_version_restore' resume.pk ver.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn--sm">Restore</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 0;">No versions saved yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

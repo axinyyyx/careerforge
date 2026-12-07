@@ -1,0 +1,20 @@
+<div style="font-family: {{ font_css|default:'Helvetica, Arial, sans-serif' }}; color: #111827; line-height: 1.45; font-size: 10pt;">
+  <div style="background-color: #f1f5f9; border-top: 4px solid {{ accent_color|default:'#1e3a5f' }}; padding: 12px 14px; margin-bottom: 14px;">
+    <h1 style="margin: 0 0 3px 0; font-size: 19pt; font-weight: 700; color: #0f172a;">
+      {{ content.basics.full_name|default:"Your Name" }}
+    </h1>
+    {% if content.basics.headline %}
+      <div style="font-size: 10.5pt; color: {{ accent_color|default:'#1e3a5f' }}; font-weight: 600; margin-bottom: 4px;">
+        {{ content.basics.headline }}
+      </div>
+    {% endif %}
+    <div style="font-size: 8.8pt; color: #334155;">
+      {% if content.basics.email %}{{ content.basics.email }}{% endif %}
+      {% if content.basics.phone %} | {{ content.basics.phone }}{% endif %}
+      {% if content.basics.location %} | {{ content.basics.location }}{% endif %}
+      {% if content.basics.linkedin %} | {{ content.basics.linkedin }}{% endif %}
+      {% if content.basics.github %} | {{ content.basics.github }}{% endif %}
+    </div>
+  </div>
+  {% include "resumes/pdf_templates/_sections_body.html" %}
+</div>

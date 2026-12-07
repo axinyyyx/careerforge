@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Analyze {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Resume Analyzer: {{ resume.title }}</h1>
+    <p class="page-subtitle">Evidence-based feedback with server-verified category scoring.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_detail' resume.pk %}" class="btn">Back to Resume</a>
+    <a href="{% url 'ai_settings' %}" class="btn">AI Settings</a>
+  </div>
+</div>
+
+<div class="grid grid-2" style="margin-bottom: var(--space-6);">
+  <section class="card" id="analysis-form-container">
+    {% include "resumes/partials/analysis_form.html" %}
+  </section>
+
+  <section class="card">
+    <h2>AI Provider Status</h2>
+    <div class="stack" style="margin-bottom: var(--space-4);">
+      {% for p in provider_status %}
+        <div class="well-inset flex-between">
+          <div>
+            <strong>{{ p.name }}</strong>
+            <div class="muted" style="font-size: 0.82rem;">Default: <code class="mono">{{ p.default_model }}</code></div>
+          </div>
+          {% if p.configured %}
+            <span class="badge badge--success">Ready</span>
+          {% else %}
+            <span class="badge badge--warning">Key Not Set</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <p class="muted" style="font-size: 0.88rem; margin: 0;">
+      Note: When you run an analysis, your resume text is sent server-side to your selected third-party AI provider (Gemini or Groq). Long analyses run synchronously and may take up to 60 seconds.
+    </p>
+  </section>
+</div>
+
+<div id="analysis-result-container">
+  {% if latest_analysis %}
+    {% if latest_analysis.status == 'completed' or latest_analysis.status == 'failed' %}
+      <section class="card">
+        <div class="flex-between" style="margin-bottom: var(--space-3);">
+          <h2 style="margin: 0;">Most Recent Analysis</h2>
+          <a href="{% url 'analysis_detail' latest_analysis.pk %}" class="btn btn--sm">Open Full Report</a>
+        </div>
+        <p class="muted" style="margin: 0;">
+          Status: <strong>{{ latest_analysis.get_status_display }}</strong> •
+          Provider: {{ latest_analysis.provider|default:"—" }} •
+          Score: {{ latest_analysis.overall_score|default:"—" }}
+        </p>
+      </section>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

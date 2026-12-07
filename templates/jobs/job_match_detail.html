@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Match Report: {{ match.job_title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Job Match Report</h1>
+    <p class="page-subtitle">Saved comparison #{{ match.pk }}</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'job_match_create' %}" class="btn btn--primary">New Match</a>
+    <a href="{% url 'job_match_history' %}" class="btn">All Matches</a>
+  </div>
+</div>
+
+{% include "jobs/partials/job_match_result.html" %}
+{% endblock %}

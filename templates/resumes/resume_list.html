@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My Resumes — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My Resumes</h1>
+    <p class="page-subtitle">Drafts generated from your profile or uploaded for AI analysis.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_create' %}" class="btn btn--primary">+ Build from Profile</a>
+    <a href="{% url 'resume_upload' %}" class="btn">Upload PDF/DOCX</a>
+    {% block resume_list_extra_buttons %}{% endblock %}
+  </div>
+</div>
+
+{% if resumes %}
+  <div class="stack">
+    {% for resume in resumes %}
+      <article class="card flex-between">
+        <div>
+          <h2 style="margin-bottom: 0.25rem; font-size: 1.15rem;">
+            <a href="{% url 'resume_detail' resume.pk %}">{{ resume.title }}</a>
+          </h2>
+          <div class="flex-row" style="font-size: 0.85rem;">
+            <span class="badge">{{ resume.get_source_type_display }}</span>
+            <span class="badge badge--info">{{ resume.get_selected_template_display }}</span>
+            <span class="muted">Updated {{ resume.updated_at|date:"M d, Y H:i" }}</span>
+          </div>
+        </div>
+        <div class="flex-row">
+          <a href="{% url 'resume_preview' resume.pk %}" class="btn btn--sm">Preview</a>
+          <a href="{% url 'resume_edit' resume.pk %}" class="btn btn--sm">Edit</a>
+          <a href="{% url 'resume_detail' resume.pk %}" class="btn btn--sm btn--primary">Open</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Resume pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn--sm">Previous</a>
+      {% endif %}
+      <span class="muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn--sm">Next</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <section class="card">
+    <h2>No resumes yet</h2>
+    <p class="muted">Create your first structured resume directly from your saved profile.</p>
+    <a href="{% url 'resume_create' %}" class="btn btn--primary">Build Resume from Profile</a>
+  </section>
+{% endif %}
+{% endblock %}

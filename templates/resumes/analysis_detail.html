@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Analysis Report: {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Analysis Report: {{ resume.title }}</h1>
+    <p class="page-subtitle">Saved analysis record #{{ analysis.pk }}</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_analyze' resume.pk %}" class="btn">Run New Analysis</a>
+    <a href="{% url 'resume_detail' resume.pk %}" class="btn">Back to Resume</a>
+  </div>
+</div>
+
+{% include "resumes/partials/analysis_result.html" %}
+{% endblock %}

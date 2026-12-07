@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}My Profile — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My Career Profile</h1>
+    <p class="page-subtitle">Factual records used to build your resume. Add only what applies to you.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'bcethub_import' %}" class="btn">Import from BCETHub</a>
+    <a href="{% url 'profile_edit' %}" class="btn btn--primary">Edit Personal Details</a>
+  </div>
+</div>
+
+<div class="bento-grid">
+  <section class="card card--accent bento-tile bento-span-8">
+    <div class="flex-between" style="margin-bottom: var(--space-4);">
+      <div class="flex-row">
+        {% if profile.photo %}
+          <img src="{% url 'profile_photo' %}" alt="Profile photo" style="width: 68px; height: 68px; border-radius: 16px; object-fit: cover; border: 1px solid var(--border-soft); box-shadow: var(--shadow-raised-sm);">
+        {% endif %}
+        <div>
+          <h2 style="margin-bottom: 0.15rem;">{{ user.get_full_name|default:user.username }}</h2>
+          <p class="muted" style="margin: 0;">{{ profile.headline|default:"Add a headline to describe your role or focus" }}</p>
+        </div>
+      </div>
+      <span class="badge {% if completion.percent == 100 %}badge--success{% else %}badge--info{% endif %}">
+        {{ completion.percent }}% Ready
+      </span>
+    </div>
+
+    <div class="grid-auto-fit" style="margin-bottom: var(--space-4);">
+      <div class="well-inset">
+        <div class="muted" style="font-size: 0.78rem;">Email</div>
+        <div style="overflow-wrap: anywhere;">{{ user.email|default:"—" }}</div>
+      </div>
+      <div class="well-inset">
+        <div class="muted" style="font-size: 0.78rem;">Phone</div>
+        <div>{{ profile.phone|default:"—" }}</div>
+      </div>
+      <div class="well-inset">
+        <div class="muted" style="font-size: 0.78rem;">Location</div>
+        <div>{{ profile.location|default:"—" }}</div>
+      </div>
+    </div>
+
+    {% if profile.summary %}
+      <div class="well-inset" style="margin-bottom: var(--space-3);">
+        <div class="muted" style="font-size: 0.78rem; margin-bottom: 0.25rem;">Summary</div>
+        <p style="margin: 0; white-space: pre-line;">{{ profile.summary }}</p>
+      </div>
+    {% endif %}
+
+    <div class="bento-tile__foot flex-row" style="font-size: 0.88rem;">
+      {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if profile.portfolio_url %}<a href="{{ profile.portfolio_url }}" target="_blank" rel="noopener">Portfolio</a>{% endif %}
+      {% if profile.website %}<a href="{{ profile.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+    </div>
+  </section>
+
+  <section class="card bento-tile bento-span-4">
+    <h2 style="font-size: 1.15rem; margin-bottom: var(--space-3);">Profile Snapshot</h2>
+    <div class="grid grid-2" style="gap: var(--space-2); margin-bottom: var(--space-4);">
+      <div class="well-inset" style="padding: 0.7rem;">
+        <div class="bento-stat">{{ educations|length }}</div>
+        <div class="muted" style="font-size: 0.8rem;">Education</div>
+      </div>
+      <div class="well-inset" style="padding: 0.7rem;">
+        <div class="bento-stat">{{ experiences|length }}</div>
+        <div class="muted" style="font-size: 0.8rem;">Experience</div>
+      </div>
+      <div class="well-inset" style="padding: 0.7rem;">
+        <div class="bento-stat">{{ projects|length }}</div>
+        <div class="muted" style="font-size: 0.8rem;">Projects</div>
+      </div>
+      <div class="well-inset" style="padding: 0.7rem;">
+        <div class="bento-stat">{{ skills|length }}</div>
+        <div class="muted" style="font-size: 0.8rem;">Skills</div>
+      </div>
+    </div>
+    <div class="bento-tile__foot">
+      <a href="{% url 'resume_create' %}" class="btn btn--primary btn--sm" style="width: 100%;">Generate Resume from Profile</a>
+    </div>
+  </section>
+
+  <section class="card bento-tile bento-span-6">
+    <div class="flex-between" style="margin-bottom: var(--space-4);">
+      <h2 style="margin: 0;">Education</h2>
+      <a href="{% url 'education_add' %}" class="btn btn--sm btn--primary">+ Add</a>
+    </div>
+    {% if educations %}
+      <div class="stack">
+        {% for edu in educations %}
+          <article class="well-inset flex-between">
+            <div>
+              <strong>{{ edu.degree }}{% if edu.field_of_study %} in {{ edu.field_of_study }}{% endif %}</strong>
+              <div>{{ edu.institution }}{% if edu.location %} • {{ edu.location }}{% endif %}</div>
+              <div class="muted" style="font-size: 0.85rem;">
+                {{ edu.start_date|date:"M Y"|default:"" }}
+                {% if edu.start_date %} – {% endif %}
+                {% if edu.is_current %}Present{% else %}{{ edu.end_date|date:"M Y"|default:"" }}{% endif %}
+                {% if edu.grade %} • Grade: {{ edu.grade }}{% endif %}
+              </div>
+              {% if edu.description %}<p style="margin: 0.4rem 0 0 0; font-size: 0.9rem;">{{ edu.description }}</p>{% endif %}
+            </div>
+            <div class="flex-row">
+              <a href="{% url 'education_edit' edu.pk %}" class="btn btn--sm">Edit</a>
+              <a href="{% url 'education_delete' edu.pk %}" class="btn btn--sm">Delete</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 0;">No education entries added yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card bento-tile bento-span-6">
+    <div class="flex-between" style="margin-bottom: var(--space-4);">
+      <h2 style="margin: 0;">Experience &amp; Internships</h2>
+      <a href="{% url 'experience_add' %}" class="btn btn--sm btn--primary">+ Add</a>
+    </div>
+    {% if experiences %}
+      <div class="stack">
+        {% for exp in experiences %}
+          <article class="well-inset flex-between">
+            <div>
+              <strong>{{ exp.role }}</strong> — {{ exp.company }}
+              {% if exp.employment_type %}<span class="badge">{{ exp.get_employment_type_display }}</span>{% endif %}
+              <div class="muted" style="font-size: 0.85rem;">
+                {{ exp.location }}{% if exp.location %} • {% endif %}
+                {{ exp.start_date|date:"M Y"|default:"" }}{% if exp.start_date %} – {% endif %}
+                {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y"|default:"" }}{% endif %}
+              </div>
+              {% if exp.description %}<p style="margin: 0.4rem 0 0 0; font-size: 0.9rem;">{{ exp.description }}</p>{% endif %}
+              {% if exp.achievements %}<p class="muted" style="margin: 0.3rem 0 0 0; font-size: 0.88rem; white-space: pre-line;">{{ exp.achievements }}</p>{% endif %}
+            </div>
+            <div class="flex-row">
+              <a href="{% url 'experience_edit' exp.pk %}" class="btn btn--sm">Edit</a>
+              <a href="{% url 'experience_delete' exp.pk %}" class="btn btn--sm">Delete</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 0;">No work or internship experience added yet (optional for freshers with projects).</p>
+    {% endif %}
+  </section>
+
+  <section class="card bento-tile bento-span-7">
+    <div class="flex-between" style="margin-bottom: var(--space-4);">
+      <h2 style="margin: 0;">Projects</h2>
+      <a href="{% url 'project_add' %}" class="btn btn--sm btn--primary">+ Add</a>
+    </div>
+    {% if projects %}
+      <div class="stack">
+        {% for proj in projects %}
+          <article class="well-inset flex-between">
+            <div>
+              <strong>{{ proj.title }}</strong>{% if proj.role %} — <span class="muted">{{ proj.role }}</span>{% endif %}
+              {% if proj.technologies %}<div class="muted" style="font-size: 0.85rem;">Tech: {{ proj.technologies }}</div>{% endif %}
+              {% if proj.description %}<p style="margin: 0.4rem 0 0 0; font-size: 0.9rem;">{{ proj.description }}</p>{% endif %}
+              {% if proj.outcomes %}<p class="muted" style="margin: 0.3rem 0 0 0; font-size: 0.88rem;">Outcomes: {{ proj.outcomes }}</p>{% endif %}
+            </div>
+            <div class="flex-row">
+              <a href="{% url 'project_edit' proj.pk %}" class="btn btn--sm">Edit</a>
+              <a href="{% url 'project_delete' proj.pk %}" class="btn btn--sm">Delete</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 0;">No projects added yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card bento-tile bento-span-5">
+    <div class="flex-between" style="margin-bottom: var(--space-4);">
+      <h2 style="margin: 0;">Certifications</h2>
+      <a href="{% url 'certification_add' %}" class="btn btn--sm btn--primary">+ Add</a>
+    </div>
+    {% if certifications %}
+      <div class="stack">
+        {% for cert in certifications %}
+          <article class="well-inset flex-between">
+            <div>
+              <strong>{{ cert.name }}</strong>
+              <div class="muted" style="font-size: 0.85rem;">
+                {{ cert.issuer }}{% if cert.issue_date %} • Issued {{ cert.issue_date|date:"M Y" }}{% endif %}
+              </div>
+            </div>
+            <div class="flex-row">
+              <a href="{% url 'certification_edit' cert.pk %}" class="btn btn--sm">Edit</a>
+              <a href="{% url 'certification_delete' cert.pk %}" class="btn btn--sm">Delete</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 0;">No certifications added yet (optional).</p>
+    {% endif %}
+  </section>
+
+  <section class="card bento-span-12" id="skills-section">
+    {% include "profiles/partials/skills_list.html" %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}LinkedIn Recommendations — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">LinkedIn Recommendations</h1>
+    <p class="page-subtitle">
+      Target role: <strong>{{ li_profile.target_role|default:"General" }}</strong> •
+      Provider: {{ analysis.provider|default:"—" }}
+    </p>
+  </div>
+  <a href="{% url 'linkedin_profile' %}" class="btn">Back to LinkedIn Optimizer</a>
+</div>
+
+{% if analysis.status == 'failed' %}
+  <div class="alert alert--error" role="alert">
+    <span class="alert__badge">{{ analysis.error_category|default:"Error" }}</span>
+    <div class="alert__body">{{ analysis.error_message }}</div>
+  </div>
+{% else %}
+  <section class="card" style="margin-bottom: var(--space-5);">
+    <div class="flex-between">
+      <div>
+        <h2 style="margin-bottom: 0.2rem;">Estimated Profile Clarity Score</h2>
+        <p class="muted" style="margin: 0; font-size: 0.9rem;">Review and edit every suggestion before copying it to LinkedIn manually.</p>
+      </div>
+      <strong style="font-size: 1.5rem; color: var(--accent);">{{ analysis.score|default:"—" }}/100</strong>
+    </div>
+  </section>
+
+  <div class="stack">
+    {% if suggestions.headline_options %}
+      <section class="card">
+        <h2>Headline Options</h2>
+        <div class="stack">
+          {% for h in suggestions.headline_options %}
+            <div class="well-inset flex-between">
+              <span id="headline-opt-{{ forloop.counter }}">{{ h }}</span>
+              <button type="button" class="btn btn--sm" data-copy-target="#headline-opt-{{ forloop.counter }}">Copy</button>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if suggestions.about_rewrite %}
+      <section class="card">
+        <div class="flex-between" style="margin-bottom: var(--space-3);">
+          <h2 style="margin: 0;">About Section Rewrite</h2>
+          <button type="button" class="btn btn--sm" data-copy-target="#about-rewrite-box">Copy About</button>
+        </div>
+        <textarea id="about-rewrite-box" rows="6" class="form-control">{{ suggestions.about_rewrite }}</textarea>
+      </section>
+    {% endif %}
+
+    <div class="grid grid-2">
+      {% if suggestions.experience_rewrites %}
+        <section class="card">
+          <h2>Experience Rewrites</h2>
+          <ul>
+            {% for item in suggestions.experience_rewrites %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+      {% if suggestions.project_rewrites %}
+        <section class="card">
+          <h2>Project Rewrites</h2>
+          <ul>
+            {% for item in suggestions.project_rewrites %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+
+    <div class="grid grid-2">
+      {% if suggestions.skill_recommendations or findings.keyword_suggestions %}
+        <section class="card">
+          <h2>Skills &amp; Keywords</h2>
+          {% if suggestions.skill_recommendations %}
+            <p><strong>Recommended skills:</strong> {{ suggestions.skill_recommendations|join:", " }}</p>
+          {% endif %}
+          {% if findings.keyword_suggestions %}
+            <p style="margin: 0;"><strong>Search keywords:</strong> {{ findings.keyword_suggestions|join:", " }}</p>
+          {% endif %}
+        </section>
+      {% endif %}
+      {% if findings.questions_for_user %}
+        <section class="card">
+          <h2>Questions to Strengthen Your Profile</h2>
+          <ul style="margin: 0;">
+            {% for q in findings.questions_for_user %}<li>{{ q }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

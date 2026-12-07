@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Edit {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Edit Resume: {{ resume.title }}</h1>
+    <p class="page-subtitle">Every save creates a version snapshot so you can restore anytime.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_preview' resume.pk %}" class="btn">Preview</a>
+    <a href="{% url 'resume_detail' resume.pk %}" class="btn">Back to Resume</a>
+  </div>
+</div>
+
+<form method="post" data-persist-draft novalidate>
+  {% csrf_token %}
+  {{ form.structured_payload }}
+
+  {% if form.errors %}
+    <div class="alert alert--error" role="alert">
+      <span class="alert__badge">Validation</span>
+      <div class="alert__body">Please review the highlighted fields below.</div>
+    </div>
+  {% endif %}
+
+  <div class="stack" id="resume-editor-app">
+    <section class="card">
+      <h2>Document Settings</h2>
+      <div class="grid grid-3">
+        {% include "components/form_field.html" with field=form.title %}
+        {% include "components/form_field.html" with field=form.selected_template %}
+        {% include "components/form_field.html" with field=form.status %}
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Header &amp; Contact Basics</h2>
+      <div class="grid grid-2">
+        {% include "components/form_field.html" with field=form.full_name %}
+        {% include "components/form_field.html" with field=form.headline %}
+        {% include "components/form_field.html" with field=form.email %}
+        {% include "components/form_field.html" with field=form.phone %}
+        {% include "components/form_field.html" with field=form.location %}
+        {% include "components/form_field.html" with field=form.website %}
+        {% include "components/form_field.html" with field=form.github %}
+        {% include "components/form_field.html" with field=form.linkedin %}
+      </div>
+      {% include "components/form_field.html" with field=form.summary %}
+    </section>
+
+    <section class="card">
+      <div class="flex-between" style="margin-bottom: var(--space-3);">
+        <h2 style="margin: 0;">Education</h2>
+        <button type="button" class="btn btn--sm" data-add-section="education">+ Add Education</button>
+      </div>
+      <div id="editor-education"></div>
+    </section>
+
+    <section class="card">
+      <div class="flex-between" style="margin-bottom: var(--space-3);">
+        <h2 style="margin: 0;">Experience &amp; Internships</h2>
+        <button type="button" class="btn btn--sm" data-add-section="experience">+ Add Experience</button>
+      </div>
+      <div id="editor-experience"></div>
+    </section>
+
+    <section class="card">
+      <div class="flex-between" style="margin-bottom: var(--space-3);">
+        <h2 style="margin: 0;">Projects</h2>
+        <button type="button" class="btn btn--sm" data-add-section="projects">+ Add Project</button>
+      </div>
+      <div id="editor-projects"></div>
+    </section>
+
+    <section class="card">
+      <h2>Skills (comma-separated)</h2>
+      <div id="editor-skills"></div>
+    </section>
+
+    <section class="card">
+      <div class="flex-between" style="margin-bottom: var(--space-3);">
+        <h2 style="margin: 0;">Certifications</h2>
+        <button type="button" class="btn btn--sm" data-add-section="certifications">+ Add Certification</button>
+      </div>
+      <div id="editor-certifications"></div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>Achievements</h2>
+        <div id="editor-achievements"></div>
+      </section>
+      <section class="card">
+        <h2>Languages</h2>
+        <div id="editor-languages"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      {% include "components/form_field.html" with field=form.change_summary %}
+      <div class="flex-row">
+        <button type="submit" class="btn btn--primary">Save Resume Version</button>
+        <a href="{% url 'resume_detail' resume.pk %}" class="btn">Cancel</a>
+      </div>
+    </section>
+  </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/resume-editor.js' %}" defer></script>
+{% endblock %}

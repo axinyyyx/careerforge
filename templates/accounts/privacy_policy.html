@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — CareerForge AI{% endblock %}
+{% block meta_robots %}index, follow{% endblock %}
+{% block meta_description %}Privacy Policy for CareerForge AI by Rishabh Sahil (@rishabhsahill): user-owned data, guest mode cookies, AI provider handling, and deletion controls.{% endblock %}
+{% block og_title %}Privacy Policy — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Privacy Policy</h1>
+    <p class="page-subtitle">How CareerForge AI handles your profile, resume files, guest sessions, and AI requests.</p>
+  </div>
+</div>
+
+<section class="card stack">
+  <div>
+    <h2>1. User-Owned Career Data</h2>
+    <p class="muted">
+      Your personal details, education, experience, projects, skills, uploaded resume files, and generated versions belong exclusively to your session or registered account. Private files are stored outside publicly browsable paths and served only after ownership verification.
+    </p>
+  </div>
+  <div>
+    <h2>2. Guest Mode, Cookies &amp; LocalStorage</h2>
+    <p class="muted">
+      When you use CareerForge AI without logging in, a signed session cookie (`cf_guest_token`) and browser `localStorage` preserve your workspace and drafts across page reloads. You can upgrade your guest session into a permanent account or clear all guest data anytime from Account Settings.
+    </p>
+  </div>
+  <div>
+    <h2>3. Third-Party AI Processing</h2>
+    <p class="muted">
+      When you explicitly trigger an AI analysis, enhancement, LinkedIn optimization, or job match, only the text required for that request is sent server-side to your selected provider (Google Gemini or Groq). Provider API keys remain strictly on the server and never reach your browser.
+    </p>
+  </div>
+  <div>
+    <h2>4. Deleting Your Data</h2>
+    <p class="muted" style="margin: 0;">
+      Registered users can permanently delete their account, profile records, and uploaded files at any time via <strong>Account Settings &rarr; Delete Account &amp; All Data</strong>.
+    </p>
+  </div>
+</section>
+{% endblock %}

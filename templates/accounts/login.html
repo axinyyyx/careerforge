@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Log In — CareerForge AI{% endblock %}
+{% block meta_robots %}noindex, follow{% endblock %}
+{% block og_title %}Log In — CareerForge AI{% endblock %}
+
+{% block shell %}
+<main class="auth-viewport">
+  <section class="card auth-card" aria-label="Log in to CareerForge AI">
+    <div class="auth-card__top">
+      <a href="{% url 'home' %}" class="brand-plate" style="padding: 0.4rem 0.7rem;">
+        <span class="brand-emblem" aria-hidden="true" style="width: 30px; height: 30px; font-size: 0.82rem;">CF</span>
+        <span class="brand-text">
+          <strong>CareerForge AI</strong>
+        </span>
+      </a>
+      {% include "components/theme_toggle.html" %}
+    </div>
+
+    <h1 class="auth-card__title">Welcome back</h1>
+    <p class="auth-card__sub">Log in or continue instantly as a guest.</p>
+
+    {% include "components/messages.html" %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert--error" role="alert" style="padding: 0.55rem 0.75rem; margin-bottom: 0.65rem; font-size: 0.84rem;">
+        <span class="alert__badge">Error</span>
+        <div class="alert__body">{{ form.non_field_errors }}</div>
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="form-field">
+        <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+        {% for error in form.password.errors %}<span class="form-error" role="alert">{{ error }}</span>{% endfor %}
+      </div>
+
+      <div class="auth-actions">
+        <button type="submit" class="btn btn--primary" style="width: 100%;">Log In</button>
+        <a href="{% url 'guest_start' %}" class="btn" style="width: 100%;">Continue as Guest (No Login)</a>
+      </div>
+    </form>
+
+    <div class="auth-footer-links">
+      <a href="{% url 'password_reset' %}">Forgot password?</a>
+      <span class="muted">New here? <a href="{% url 'signup' %}">Sign up</a></span>
+    </div>
+  </section>
+</main>
+{% endblock %}

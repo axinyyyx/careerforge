@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Template Gallery: {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Template Gallery &amp; Customisation</h1>
+    <p class="page-subtitle">All six templates render from your exact same validated resume schema.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_preview' resume.pk %}" class="btn">Preview Current</a>
+    <a href="{% url 'resume_detail' resume.pk %}" class="btn">Back to Resume</a>
+  </div>
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="grid grid-3" style="margin-bottom: var(--space-6);">
+    {% for tpl in templates %}
+      <label class="card card--interactive {% if resume.selected_template == tpl.id %}card--selected{% endif %}" style="cursor: pointer; display: block;">
+        <div class="flex-between" style="margin-bottom: var(--space-2);">
+          <strong>{{ tpl.name }}</strong>
+          <input type="radio" name="selected_template" value="{{ tpl.id }}" {% if resume.selected_template == tpl.id %}checked{% endif %}>
+        </div>
+        <p class="muted" style="font-size: 0.88rem; margin-bottom: var(--space-3);">{{ tpl.summary }}</p>
+        <a href="{% url 'resume_preview' resume.pk %}?template={{ tpl.id }}" class="btn btn--sm">Live Preview</a>
+      </label>
+    {% endfor %}
+  </div>
+
+  <section class="card" style="margin-bottom: var(--space-6);">
+    <h2>Layout &amp; Visual Customisation</h2>
+    <div class="grid grid-3">
+      <div class="form-field">
+        <label class="form-label" for="id_font_choice">Font family</label>
+        <select id="id_font_choice" name="font_choice" class="form-control">
+          <option value="sans" {% if resume.font_choice == 'sans' %}selected{% endif %}>Clean Sans-Serif</option>
+          <option value="serif" {% if resume.font_choice == 'serif' %}selected{% endif %}>Classic Serif</option>
+          <option value="mono" {% if resume.font_choice == 'mono' %}selected{% endif %}>Technical Monospace</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="id_accent_color">Accent color</label>
+        <input type="color" id="id_accent_color" name="accent_color" value="{{ resume.accent_color|default:'#356b8c' }}" style="height: 42px; padding: 4px;">
+      </div>
+      <div class="form-field" style="display: flex; align-items: center; padding-top: 1.4rem;">
+        <label class="flex-row" for="id_include_photo">
+          <input type="checkbox" id="id_include_photo" name="include_photo" {% if resume.include_photo %}checked{% endif %}>
+          <span class="form-label" style="margin: 0;">Include profile photo (if uploaded)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="id_section_order">Section order (comma-separated)</label>
+      <input type="text" id="id_section_order" name="section_order" value="{{ section_order_csv }}" class="form-control mono">
+      <span class="form-help">Available keys: summary, education, experience, projects, skills, certifications, achievements, volunteering, publications, languages</span>
+    </div>
+
+    <button type="submit" class="btn btn--primary">Apply Template &amp; Preview</button>
+  </section>
+</form>
+{% endblock %}

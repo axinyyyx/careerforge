@@ -1,0 +1,11 @@
+{{ heading }}
+
+{{ intro }}
+{% if highlights %}
+{% for item in highlights %}- {{ item }}
+{% endfor %}{% endif %}{% if cta_url %}
+{{ cta_label }}: {{ cta_url }}
+{% endif %}
+--
+CareerForge AI
+Developed by {{ developer_name }}: {{ developer_instagram_url }}

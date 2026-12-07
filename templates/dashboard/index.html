@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Welcome, {{ user.first_name|default:user.username }}</h1>
+    <p class="page-subtitle">Your private career workspace—resume building, analysis, LinkedIn copy, and job matching.</p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'profile_detail' %}" class="btn btn--primary">Open My Profile</a>
+    {% if profile.onboarding_status == 'pending' %}
+      <a href="{% url 'onboarding' %}" class="btn">Choose Starting Path</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if profile.onboarding_status == 'pending' %}
+  <div class="alert alert--info">
+    <span class="alert__badge">Onboarding</span>
+    <div class="alert__body">
+      Haven't picked a starting path yet? <a href="{% url 'onboarding' %}">Choose whether to upload a resume or build from scratch</a>.
+    </div>
+  </div>
+{% endif %}
+
+<div class="bento-grid">
+  <section class="card bento-tile bento-span-5">
+    <div class="flex-between" style="margin-bottom: var(--space-3);">
+      <h2 style="margin: 0;">Profile Readiness</h2>
+      <span class="badge {% if completion.percent == 100 %}badge--success{% else %}badge--info{% endif %}">
+        {{ completion.percent }}% Ready
+      </span>
+    </div>
+    <div class="progress-track {% if completion.percent == 0 %}is-empty{% elif completion.percent == 100 %}is-completed{% endif %}" role="progressbar" aria-valuenow="{{ completion.percent }}" aria-valuemin="0" aria-valuemax="100" style="margin-bottom: var(--space-4);">
+      <div class="progress-fill" style="width: {{ completion.percent }}%;"></div>
+    </div>
+    <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem;">
+      {% for item in completion.checks %}
+        <li class="flex-between" style="font-size: 0.88rem;">
+          <span>{{ item.label }}</span>
+          {% if item.done %}
+            <span class="badge badge--success">Saved</span>
+          {% elif item.optional %}
+            <span class="badge">Optional</span>
+          {% else %}
+            <span class="badge badge--warning">Missing</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="bento-tile__foot">
+      <a href="{% url 'profile_detail' %}" class="btn btn--sm">Manage Career Sections</a>
+    </div>
+  </section>
+
+  <section class="card card--accent bento-tile bento-span-7">
+    <div class="flex-between" style="margin-bottom: var(--space-2);">
+      <h2 style="margin: 0;">Quick Actions</h2>
+      <span class="badge">Workspace Hub</span>
+    </div>
+    <p class="muted" style="font-size: 0.9rem; margin-bottom: var(--space-4);">
+      Jump directly into building, analyzing, optimizing, or job matching.
+    </p>
+    <div class="bento-actions-grid">
+      <a href="{% url 'resume_create' %}" class="bento-action-tile">
+        <div class="flex-row" style="gap: 0.5rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <strong>Build Resume</strong>
+        </div>
+        <span>Generate from saved profile facts</span>
+      </a>
+      <a href="{% url 'resume_upload' %}" class="bento-action-tile">
+        <div class="flex-row" style="gap: 0.5rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <strong>Upload &amp; Analyze</strong>
+        </div>
+        <span>Any PDF (with OCR) or DOCX</span>
+      </a>
+      <a href="{% url 'linkedin_profile' %}" class="bento-action-tile">
+        <div class="flex-row" style="gap: 0.5rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <strong>LinkedIn Optimizer</strong>
+        </div>
+        <span>Headline, About &amp; post drafts</span>
+      </a>
+      <a href="{% url 'job_match_create' %}" class="bento-action-tile">
+        <div class="flex-row" style="gap: 0.5rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+          </svg>
+          <strong>Job Matcher</strong>
+        </div>
+        <span>Compare skills against a JD</span>
+      </a>
+      <a href="{% url 'bcethub_import' %}" class="bento-action-tile">
+        <div class="flex-row" style="gap: 0.5rem;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--accent);">
+            <path d="M12 3v12"></path>
+            <polyline points="8 11 12 15 16 11"></polyline>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          <strong>Import BCETHub</strong>
+        </div>
+        <span>Sync portfolio via handle or URL</span>
+      </a>
+    </div>
+    {% block dashboard_extra_actions %}{% endblock %}
+  </section>
+
+  <section class="card bento-tile bento-span-4">
+    <div class="flex-between" style="margin-bottom: var(--space-3);">
+      <h2 style="margin: 0; font-size: 1.15rem;">Saved Resumes</h2>
+      <a href="{% url 'resume_list' %}" class="btn btn--sm">All</a>
+    </div>
+    {% if resumes %}
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        {% for resume in resumes %}
+          <li class="well-inset flex-between" style="margin-bottom: var(--space-2); padding: 0.7rem 0.85rem;">
+            <div style="min-width: 0;">
+              <a href="{% url 'resume_detail' resume.pk %}"><strong>{{ resume.title }}</strong></a>
+              <div class="muted" style="font-size: 0.8rem;">Updated {{ resume.updated_at|date:"M d, Y" }}</div>
+            </div>
+            <a href="{% url 'resume_preview' resume.pk %}" class="btn btn--sm">Preview</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted" style="margin: 0;">No resumes created or uploaded yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card bento-tile bento-span-4">
+    <div class="flex-between" style="margin-bottom: var(--space-3);">
+      <h2 style="margin: 0; font-size: 1.15rem;">Recent Analyses</h2>
+      <a href="{% url 'analysis_history' %}" class="btn btn--sm">History</a>
+    </div>
+    {% if analyses %}
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        {% for analysis in analyses %}
+          <li class="well-inset flex-between" style="margin-bottom: var(--space-2); padding: 0.7rem 0.85rem;">
+            <div style="min-width: 0;">
+              <a href="{% url 'analysis_detail' analysis.pk %}"><strong>{{ analysis.resume.title }}</strong></a>
+              <div class="muted" style="font-size: 0.8rem;">
+                {{ analysis.get_status_display }} • Score: {{ analysis.overall_score|default:"—" }}
+              </div>
+            </div>
+            <a href="{% url 'analysis_detail' analysis.pk %}" class="btn btn--sm">Report</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted" style="margin: 0;">No resume analyses run yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="card bento-tile bento-span-4">
+    <div class="flex-between" style="margin-bottom: var(--space-3);">
+      <h2 style="margin: 0; font-size: 1.15rem;">Recent Job Matches</h2>
+      <a href="{% url 'job_match_create' %}" class="btn btn--sm">New</a>
+    </div>
+    {% if job_matches %}
+      <div class="stack" style="gap: 0.5rem;">
+        {% for jm in job_matches %}
+          <div class="well-inset flex-between" style="padding: 0.7rem 0.85rem;">
+            <div style="min-width: 0;">
+              <a href="{% url 'job_match_detail' jm.pk %}"><strong>{{ jm.job_title }}{% if jm.company %} — {{ jm.company }}{% endif %}</strong></a>
+              <div class="muted" style="font-size: 0.8rem;">
+                {{ jm.get_status_display }} • Match: {{ jm.score|default:"—" }}{% if jm.score %}/100{% endif %}
+              </div>
+            </div>
+            <a href="{% url 'job_match_detail' jm.pk %}" class="btn btn--sm">View</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted" style="margin: 0;">No job description matches yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

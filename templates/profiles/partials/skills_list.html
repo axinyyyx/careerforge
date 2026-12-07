@@ -1,0 +1,50 @@
+<div class="flex-between" style="margin-bottom: var(--space-4);">
+  <h2 style="margin: 0;">Skills</h2>
+</div>
+
+<form method="post"
+      action="{% url 'skill_add' %}"
+      hx-post="{% url 'skill_add' %}"
+      hx-target="#skills-section"
+      hx-swap="innerHTML"
+      class="well-inset"
+      style="margin-bottom: var(--space-4);">
+  {% csrf_token %}
+  {{ skill_form.sort_order }}
+  {% if skill_form.errors %}
+    <div class="alert alert--error" role="alert" style="margin-bottom: var(--space-3);">
+      <span class="alert__badge">Error</span>
+      <div class="alert__body">
+        {% for field, errs in skill_form.errors.items %}{{ errs|join:", " }} {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+  <div class="grid grid-3" style="gap: var(--space-3); align-items: end;">
+    {% include "components/form_field.html" with field=skill_form.name %}
+    {% include "components/form_field.html" with field=skill_form.category %}
+    <div class="form-field">
+      <button type="submit" class="btn btn--primary" style="width: 100%;">+ Add Skill</button>
+    </div>
+  </div>
+</form>
+
+{% if skills %}
+  <div class="flex-row">
+    {% for skill in skills %}
+      <div class="badge" style="padding: 0.35rem 0.75rem; gap: 0.5rem;">
+        <span><strong>{{ skill.name }}</strong>{% if skill.category %} <span class="muted">({{ skill.category }})</span>{% endif %}</span>
+        <form method="post"
+              action="{% url 'skill_delete' skill.pk %}"
+              hx-post="{% url 'skill_delete' skill.pk %}"
+              hx-target="#skills-section"
+              hx-swap="innerHTML"
+              style="display: inline;">
+          {% csrf_token %}
+          <button type="submit" aria-label="Remove {{ skill.name }}" style="background: none; border: 0; cursor: pointer; font-weight: 700; color: var(--status-error);">&times;</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="muted" style="margin: 0;">No skills added yet.</p>
+{% endif %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Analysis History — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Analysis History</h1>
+    <p class="page-subtitle">All saved resume analyses across your workspace.</p>
+  </div>
+  <a href="{% url 'resume_upload' %}" class="btn btn--primary">Upload Resume</a>
+</div>
+
+{% if analyses %}
+  <div class="stack">
+    {% for item in analyses %}
+      <article class="card flex-between">
+        <div>
+          <h2 style="font-size: 1.1rem; margin-bottom: 0.25rem;">
+            <a href="{% url 'analysis_detail' item.pk %}">{{ item.resume.title }}</a>
+          </h2>
+          <div class="flex-row" style="font-size: 0.85rem;">
+            {% if item.status == 'completed' %}
+              <span class="badge badge--success">Completed • {{ item.overall_score }}/100</span>
+            {% elif item.status == 'failed' %}
+              <span class="badge badge--error">Failed ({{ item.error_category }})</span>
+            {% else %}
+              <span class="badge">{{ item.get_status_display }}</span>
+            {% endif %}
+            <span class="muted">{{ item.provider|default:"—" }} / {{ item.model|default:"—" }}</span>
+            <span class="muted">{{ item.created_at|date:"M d, Y H:i" }}</span>
+          </div>
+        </div>
+        <div class="flex-row">
+          <a href="{% url 'analysis_detail' item.pk %}" class="btn btn--sm btn--primary">View Report</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Analysis history pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn--sm">Previous</a>
+      {% endif %}
+      <span class="muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn--sm">Next</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <section class="card">
+    <h2>No analyses yet</h2>
+    <p class="muted">Upload a resume or pick an existing draft to run your first analysis.</p>
+    <a href="{% url 'resume_upload' %}" class="btn btn--primary">Upload Resume</a>
+  </section>
+{% endif %}
+{% endblock %}

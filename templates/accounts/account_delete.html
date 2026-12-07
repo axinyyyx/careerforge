@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Delete Account — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 560px;">
+  <section class="card">
+    <span class="badge badge--error" style="margin-bottom: var(--space-3);">Permanent Action</span>
+    <h1 class="page-title">Delete Account &amp; Data</h1>
+    <p class="muted">
+      This will permanently remove your user account, career profile, uploaded resume files,
+      versions, analyses, LinkedIn drafts, and job matches. This cannot be undone.
+    </p>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert--error" role="alert">
+        <span class="alert__badge">Error</span>
+        <div class="alert__body">{{ form.non_field_errors }}</div>
+      </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        {% include "components/form_field.html" with field=field %}
+      {% endfor %}
+      <div class="flex-row" style="margin-top: var(--space-4);">
+        <button type="submit" class="btn btn--danger">Permanently Delete Everything</button>
+        <a href="{% url 'account_settings' %}" class="btn">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

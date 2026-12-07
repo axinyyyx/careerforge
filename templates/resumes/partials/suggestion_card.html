@@ -1,0 +1,62 @@
+<article class="card" id="suggestion-card-{{ s.pk }}">
+  <div class="flex-between" style="margin-bottom: var(--space-3);">
+    <div>
+      <span class="badge">{{ s.source_section|title }}</span>
+      {% if s.provider %}<span class="muted" style="font-size: 0.82rem; margin-left: 0.4rem;">{{ s.provider }} / {{ s.model }}</span>{% endif %}
+    </div>
+    {% if s.status == 'accepted' %}
+      <span class="badge badge--success">Accepted &amp; Applied</span>
+    {% elif s.status == 'rejected' %}
+      <span class="badge badge--error">Rejected</span>
+    {% else %}
+      <span class="badge badge--warning">Pending Review</span>
+    {% endif %}
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom: var(--space-3);">
+    <div class="well-inset">
+      <div class="muted" style="font-size: 0.78rem; font-weight: 700; margin-bottom: 0.25rem;">ORIGINAL TEXT</div>
+      <p style="margin: 0; white-space: pre-line;">{{ s.original_text }}</p>
+    </div>
+
+    <div class="well-inset">
+      <div class="muted" style="font-size: 0.78rem; font-weight: 700; margin-bottom: 0.25rem;">SUGGESTED TEXT (EDITABLE)</div>
+      {% if s.status == 'pending' %}
+        <form method="post"
+              action="{% url 'suggestion_accept' resume.pk s.pk %}"
+              hx-post="{% url 'suggestion_accept' resume.pk s.pk %}"
+              hx-target="#suggestion-card-{{ s.pk }}"
+              hx-swap="outerHTML">
+          {% csrf_token %}
+          <textarea name="edited_text" rows="4" class="form-control" style="margin-bottom: var(--space-3);">{{ s.edited_text|default:s.suggested_text }}</textarea>
+          <div class="flex-row">
+            <button type="submit" class="btn btn--primary btn--sm">Accept &amp; Apply</button>
+          </div>
+        </form>
+      {% else %}
+        <p style="margin: 0; white-space: pre-line;">{{ s.edited_text|default:s.suggested_text }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if s.reason %}
+    <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.35rem;"><strong>Why:</strong> {{ s.reason }}</p>
+  {% endif %}
+  {% if s.metric_question %}
+    <div class="alert alert--info" style="margin-bottom: var(--space-3);">
+      <span class="alert__badge">Metric Prompt</span>
+      <div class="alert__body">{{ s.metric_question }}</div>
+    </div>
+  {% endif %}
+
+  {% if s.status == 'pending' %}
+    <form method="post"
+          action="{% url 'suggestion_reject' resume.pk s.pk %}"
+          hx-post="{% url 'suggestion_reject' resume.pk s.pk %}"
+          hx-target="#suggestion-card-{{ s.pk }}"
+          hx-swap="outerHTML">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--sm">Reject Suggestion</button>
+    </form>
+  {% endif %}
+</article>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Create Resume — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Create a Resume</h1>
+    <p class="page-subtitle">Generate a structured draft from only your saved profile facts, or start blank.</p>
+  </div>
+  <a href="{% url 'resume_list' %}" class="btn">Back to Resumes</a>
+</div>
+
+<section class="card" style="max-width: 720px;">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      {% include "components/form_field.html" with field=field %}
+    {% endfor %}
+    <div class="flex-row" style="margin-top: var(--space-4);">
+      <button type="submit" class="btn btn--primary">Create Resume Draft</button>
+      <a href="{% url 'profile_detail' %}" class="btn">Review My Profile First</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

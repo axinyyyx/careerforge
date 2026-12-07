@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block meta_robots %}index, follow{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CareerForge AI",
+  "alternateName": "CareerForge AI Resume & Career Workspace",
+  "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Truth-first AI career workspace for resume building, scanned PDF OCR analysis, improved PDF export, LinkedIn optimization, and job description matching.",
+  "featureList": [
+    "Profile-based Resume Builder with 6 Export Templates",
+    "Universal PDF & DOCX Analyzer with Built-in OCR",
+    "Controlled Before/After AI Resume Enhancement",
+    "LinkedIn Profile Content Optimizer",
+    "Explainable Job Description Matcher",
+    "Instant Login-Free Guest Mode"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Rishabh Kumar",
+    "alternateName": "@rishabhsahill",
+    "sameAs": ["https://instagram.com/rishabhsahill"]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+{% endblock %}
+
+{% block shell %}
+  <div class="public-shell">
+    <header class="public-header">
+      <div class="public-header__inner">
+        <a href="{% url 'home' %}" class="brand-plate public-brand">
+          <span class="brand-emblem" aria-hidden="true">CF</span>
+          <span class="brand-text">
+            <strong>CareerForge AI</strong>
+            <span>Your Career. Your Identity. AI Enhanced.</span>
+          </span>
+        </a>
+        <div class="public-header__actions">
+          {% include "components/theme_toggle.html" with extra_class="public-theme-btn" %}
+          <nav aria-label="Primary navigation" class="public-nav {% if user.is_authenticated %}public-nav--single{% endif %}">
+            {% if user.is_authenticated %}
+              <a href="{% url 'dashboard' %}" class="btn btn--primary btn--sm">Open Workspace</a>
+            {% else %}
+              <a href="{% url 'guest_start' %}" class="btn btn--sm">Guest Mode</a>
+              <a href="{% url 'login' %}" class="btn btn--sm">Log In</a>
+              <a href="{% url 'signup' %}" class="btn btn--primary btn--sm">Sign Up</a>
+            {% endif %}
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="public-main">
+      {% include "components/messages.html" %}
+
+      <div class="bento-grid">
+        <section class="card card--accent bento-tile bento-span-8 bento-row-2">
+          <div>
+            <span class="badge badge--info" style="margin-bottom: var(--space-3);">Truth-First Career Workspace • Bento Grid</span>
+            <h1 class="page-title" style="font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin-bottom: var(--space-3);">
+              Your Career. Your Identity. AI Enhanced.
+            </h1>
+            <p class="page-subtitle" style="max-width: 62ch; font-size: 1.02rem; margin-bottom: var(--space-5);">
+              Start instantly as a Guest (no login required) or create a free account. Upload any PDF or DOCX—including scanned PDFs via built-in OCR—build a structured profile, refine bullets safely, optimise LinkedIn copy, and match against real job descriptions.
+            </p>
+          </div>
+          <div class="bento-tile__foot flex-row">
+            {% if user.is_authenticated %}
+              <a href="{% url 'dashboard' %}" class="btn btn--primary">Go to Dashboard</a>
+              <a href="{% url 'resume_upload' %}" class="btn">Upload Any PDF / DOCX</a>
+            {% else %}
+              <a href="{% url 'guest_start' %}" class="btn btn--primary">Start Instantly as Guest</a>
+              <a href="{% url 'signup' %}" class="btn">Create Free Account</a>
+              <a href="{% url 'login' %}" class="btn">Log In</a>
+            {% endif %}
+          </div>
+        </section>
+
+        <article class="card card--interactive bento-tile bento-span-4">
+          <span class="badge badge--success" style="align-self: flex-start; margin-bottom: var(--space-2);">Zero Friction</span>
+          <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Instant Guest Mode</h2>
+          <p class="muted" style="font-size: 0.9rem; margin: 0;">
+            Work right away without signing up. Sessions persist via cookies &amp; localStorage, and upgrade into an account anytime.
+          </p>
+        </article>
+
+        <article class="card card--interactive bento-tile bento-span-4">
+          <span class="badge badge--info" style="align-self: flex-start; margin-bottom: var(--space-2);">OCR + Multi-Model</span>
+          <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Any PDF + Gemini / Groq</h2>
+          <p class="muted" style="font-size: 0.9rem; margin: 0;">
+            Built-in RapidOCR extracts scanned PDFs automatically, backed by live-verified Gemini &amp; Groq models.
+          </p>
+        </article>
+
+        <article class="card card--interactive bento-tile bento-span-5">
+          <div class="flex-between" style="margin-bottom: 0.45rem;">
+            <h2 style="font-size: 1.15rem; margin: 0;">1. Profile &amp; Resume Builder</h2>
+            <span class="badge">6 Templates</span>
+          </div>
+          <p class="muted" style="font-size: 0.92rem; margin: 0;">
+            Save education, projects, internships, skills, and certifications once. Export multipage PDF and editable DOCX from verified facts only.
+          </p>
+        </article>
+
+        <article class="card card--interactive bento-tile bento-span-7">
+          <div class="flex-between" style="margin-bottom: 0.45rem;">
+            <h2 style="font-size: 1.15rem; margin: 0;">2. Evidence-Based Analyzer &amp; Improved PDF</h2>
+            <span class="badge badge--info">7-Metric Rubric</span>
+          </div>
+          <p class="muted" style="font-size: 0.92rem; margin: 0;">
+            Get weighted category breakdowns, before/after rewrite suggestions with explicit accept/reject, and one-click improved PDF generation right from your review.
+          </p>
+        </article>
+
+        <article class="card card--interactive bento-tile bento-span-7">
+          <div class="flex-between" style="margin-bottom: 0.45rem;">
+            <h2 style="font-size: 1.15rem; margin: 0;">3. LinkedIn Content Optimiser</h2>
+            <span class="badge">Copy-Ready</span>
+          </div>
+          <p class="muted" style="font-size: 0.92rem; margin: 0;">
+            Paste LinkedIn sections or import an exported LinkedIn PDF (no scraping or automated logins) for copy-ready headline, About, experience, and post drafts.
+          </p>
+        </article>
+
+        <article class="card card--interactive bento-tile bento-span-5">
+          <div class="flex-between" style="margin-bottom: 0.45rem;">
+            <h2 style="font-size: 1.15rem; margin: 0;">4. Job Description Matcher</h2>
+            <span class="badge badge--warning">Gap Check</span>
+          </div>
+          <p class="muted" style="font-size: 0.92rem; margin: 0;">
+            Compare your real background against any job description to surface matched skills, partial fits, missing gaps, and practical next steps.
+          </p>
+        </article>
+
+        <section class="well-inset bento-span-12">
+          <h2 style="font-size: 1rem; margin-bottom: var(--space-1);">Privacy &amp; Data Ownership</h2>
+          <p class="muted" style="margin: 0; font-size: 0.9rem;">
+            Your profile, uploaded resumes, and history remain private to your session or account. AI calls run server-side with your selected provider (Gemini or Groq), and API keys never reach your browser.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    {% include "components/footer.html" %}
+  </div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Preview: {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Resume Preview: {{ resume.title }}</h1>
+    <p class="page-subtitle">Showing template: <strong>{{ active_template|title }}</strong></p>
+  </div>
+  <div class="flex-row">
+    <a href="{% url 'resume_templates' resume.pk %}" class="btn">Change Template</a>
+    <a href="{% url 'resume_download_pdf' resume.pk %}?template={{ active_template }}" class="btn btn--primary">Download PDF</a>
+    <a href="{% url 'resume_download_docx' resume.pk %}?template={{ active_template }}" class="btn">Download DOCX</a>
+    <a href="{% url 'resume_edit' resume.pk %}" class="btn">Edit Content</a>
+    <a href="{% url 'resume_detail' resume.pk %}" class="btn">Back</a>
+  </div>
+</div>
+
+<div class="well-inset flex-row" style="margin-bottom: var(--space-5);">
+  <span class="muted" style="font-size: 0.88rem; font-weight: 600;">Quick switch:</span>
+  {% for tpl in templates %}
+    <a href="{% url 'resume_preview' resume.pk %}?template={{ tpl.id }}"
+       hx-get="{% url 'resume_preview' resume.pk %}?template={{ tpl.id }}"
+       hx-target="#resume-preview-sheet"
+       hx-swap="innerHTML"
+       class="btn btn--sm {% if active_template == tpl.id %}btn--primary{% endif %}">
+      {{ tpl.name }}
+    </a>
+  {% endfor %}
+</div>
+
+<div class="card" style="padding: var(--space-5); overflow-x: auto;">
+  <div id="resume-preview-sheet" style="max-width: 820px; margin: 0 auto; background: #ffffff; border: 1px solid #d4dce5; border-radius: 6px; padding: 36px 42px; color: #1d2939;">
+    {% include sheet_template %}
+  </div>
+</div>
+{% endblock %}

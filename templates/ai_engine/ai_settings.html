@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}AI Settings — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">AI Provider Settings</h1>
+    <p class="page-subtitle">Choose your preferred provider and model. Server keys are managed safely in environment variables.</p>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <section class="card">
+    <h2>Provider Readiness</h2>
+    <p class="muted" style="font-size: 0.9rem;">
+      CareerForge AI never reveals API keys in the browser and never silently switches providers if your chosen provider lacks a key.
+    </p>
+    <div class="stack">
+      {% for item in provider_status %}
+        <div class="well-inset">
+          <div class="flex-between" style="margin-bottom: 0.35rem;">
+            <strong>{{ item.name }}</strong>
+            {% if item.configured %}
+              <span class="badge badge--success">Configured on Server</span>
+            {% else %}
+              <span class="badge badge--warning">Not Configured</span>
+            {% endif %}
+          </div>
+          <div class="muted" style="font-size: 0.84rem;">
+            Default model: <code class="mono">{{ item.default_model }}</code>
+          </div>
+          <div class="muted" style="font-size: 0.8rem; margin-top: 0.25rem;">
+            Supported models: {{ item.models|join:", " }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your Preferences</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert--error" role="alert">
+          <span class="alert__badge">Error</span>
+          <div class="alert__body">{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+      {% for field in form %}
+        {% include "components/form_field.html" with field=field %}
+      {% endfor %}
+      <button type="submit" class="btn btn--primary">Save AI Preferences</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

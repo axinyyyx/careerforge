@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ resume.title }} — CareerForge AI{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 540px;">
+  <section class="card">
+    <span class="badge badge--warning" style="margin-bottom: var(--space-3);">Confirm Deletion</span>
+    <h1 class="page-title">Delete "{{ resume.title }}"?</h1>
+    <p class="muted">This removes this resume and its version snapshots. Your main Career Profile records will remain intact.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="flex-row">
+        <button type="submit" class="btn btn--danger">Delete Resume</button>
+        <a href="{% url 'resume_detail' resume.pk %}" class="btn">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
